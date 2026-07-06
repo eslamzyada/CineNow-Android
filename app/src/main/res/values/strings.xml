@@ -4,9 +4,30 @@
 
     <string name="now_showing">Now Showing…</string>
     <string name="toolbar_subtitle">Movies from TMDB</string>
+    <string name="title_tv">Now Streaming…</string>
+    <string name="subtitle_tv">TV shows from TMDB</string>
+    <string name="title_search">Find Something…</string>
+    <string name="subtitle_search">Search movies &amp; TV shows</string>
+
+    <string name="nav_movies">Movies</string>
+    <string name="nav_tv">TV Shows</string>
 
     <string name="tab_movies">Movies</string>
+    <string name="tab_shows">Shows</string>
     <string name="tab_details">Details</string>
+
+    <!-- TV details -->
+    <string name="tv_details_placeholder">Select a show to see its details</string>
+    <string name="details_seasons_label">Seasons</string>
+    <string name="details_episodes_label">Episodes</string>
+    <string name="details_no_seasons">No season information available.</string>
+    <string name="details_no_episodes">No episodes found for this season.</string>
+    <string name="season_episode_count">%1$d episodes</string>
+
+    <!-- Search tab -->
+    <string name="search_hint_all">Search TMDB…</string>
+    <string name="search_prompt">Search for movies and TV shows</string>
+    <string name="notif_success_text_tv">%1$d TV shows fetched from TMDB</string>
 
     <string name="details_placeholder">Select a movie to see its details</string>
     <string name="details_overview_label">Overview</string>

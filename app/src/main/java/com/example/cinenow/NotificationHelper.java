@@ -27,6 +27,12 @@ public final class NotificationHelper {
                 context.getString(R.string.notif_success_text, movieCount));
     }
 
+    public static void showTvSuccess(Context context, int showCount) {
+        show(context,
+                context.getString(R.string.notif_success_title),
+                context.getString(R.string.notif_success_text_tv, showCount));
+    }
+
     public static void showError(Context context) {
         show(context,
                 context.getString(R.string.notif_error_title),

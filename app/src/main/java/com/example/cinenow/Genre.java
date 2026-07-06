@@ -32,7 +32,7 @@ public class Genre {
         return id == ALL_ID;
     }
 
-    /** Static list of popular TMDB genres (no extra API call needed). */
+    /** Static list of popular TMDB movie genres (no extra API call needed). */
     public static List<Genre> defaultGenres() {
         return Arrays.asList(
                 new Genre(ALL_ID, "All"),
@@ -45,5 +45,20 @@ public class Genre {
                 new Genre(53, "Thriller"),
                 new Genre(10749, "Romance"),
                 new Genre(12, "Adventure"));
+    }
+
+    /** Static list of official TMDB TV genres (ids differ from movies). */
+    public static List<Genre> tvGenres() {
+        return Arrays.asList(
+                new Genre(ALL_ID, "All"),
+                new Genre(18, "Drama"),
+                new Genre(35, "Comedy"),
+                new Genre(10765, "Sci-Fi & Fantasy"),
+                new Genre(10759, "Action & Adventure"),
+                new Genre(16, "Animation"),
+                new Genre(80, "Crime"),
+                new Genre(9648, "Mystery"),
+                new Genre(10764, "Reality"),
+                new Genre(99, "Documentary"));
     }
 }

@@ -6,42 +6,47 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.viewpager.widget.ViewPager;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.tabs.TabLayout;
 
 /**
- * Hosts the TabLayout + ViewPager with the two required fragments and
- * relays movie selections from Tab 1 (list) to Tab 2 (details).
+ * App shell: toolbar + Options Menu on top, BottomNavigationView below,
+ * swapping between the three sections (Movies, TV Shows, Search).
+ * The Movies and TV Shows sections each host their own TabLayout +
+ * ViewPager pair; Search results are handed back here so the matching
+ * details tab can be opened.
  */
-public class MainActivity extends AppCompatActivity implements OnMovieSelectedListener {
+public class MainActivity extends AppCompatActivity
+        implements SearchFragment.SearchResultListener {
 
     private static final int REQUEST_NOTIFICATIONS = 100;
-    private static final String STATE_HAS_SELECTION = "state_has_selection";
+    private static final String TAG_MOVIES = "host_movies";
+    private static final String TAG_TV = "host_tv";
+    private static final String TAG_SEARCH = "host_search";
+    private static final String STATE_ACTIVE_TAG = "state_active_tag";
 
-    private ViewPager viewPager;
-    private TabLayout tabLayout;
-    private TabsPagerAdapter pagerAdapter;
-
-    /** True once any movie has been shown in the Details tab. */
-    private boolean hasSelection = false;
+    private BottomNavigationView bottomNav;
+    private Fragment moviesHost;
+    private Fragment tvHost;
+    private Fragment searchFragment;
+    private Fragment activeFragment;
+    private TextView toolbarTitle;
+    private TextView toolbarSubtitle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        if (savedInstanceState != null) {
-            hasSelection = savedInstanceState.getBoolean(STATE_HAS_SELECTION, false);
-        }
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -49,43 +54,105 @@ public class MainActivity extends AppCompatActivity implements OnMovieSelectedLi
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayShowTitleEnabled(false);
         }
+        toolbarTitle = findViewById(R.id.toolbar_title);
+        toolbarSubtitle = findViewById(R.id.toolbar_subtitle);
 
-        viewPager = findViewById(R.id.view_pager);
-        tabLayout = findViewById(R.id.tab_layout);
+        FragmentManager fm = getSupportFragmentManager();
+        if (savedInstanceState == null) {
+            moviesHost = new MoviesHostFragment();
+            tvHost = new TvHostFragment();
+            searchFragment = new SearchFragment();
+            // All three sections are added once and shown/hidden afterwards,
+            // so their state (scroll position, loaded pages) is preserved
+            // when the user switches between them.
+            fm.beginTransaction()
+                    .add(R.id.nav_container, moviesHost, TAG_MOVIES)
+                    .add(R.id.nav_container, tvHost, TAG_TV)
+                    .hide(tvHost)
+                    .add(R.id.nav_container, searchFragment, TAG_SEARCH)
+                    .hide(searchFragment)
+                    .commit();
+            activeFragment = moviesHost;
+        } else {
+            moviesHost = fm.findFragmentByTag(TAG_MOVIES);
+            tvHost = fm.findFragmentByTag(TAG_TV);
+            searchFragment = fm.findFragmentByTag(TAG_SEARCH);
+            String activeTag = savedInstanceState.getString(STATE_ACTIVE_TAG, TAG_MOVIES);
+            activeFragment = fm.findFragmentByTag(activeTag);
+            if (activeFragment == null) {
+                activeFragment = moviesHost;
+            }
+        }
 
-        pagerAdapter = new TabsPagerAdapter(getSupportFragmentManager());
-        viewPager.setAdapter(pagerAdapter);
-        tabLayout.setupWithViewPager(viewPager);
+        bottomNav = findViewById(R.id.bottom_nav);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_movies) {
+                switchTo(moviesHost);
+            } else if (id == R.id.nav_tv) {
+                switchTo(tvHost);
+            } else if (id == R.id.nav_search) {
+                switchTo(searchFragment);
+            }
+            return true;
+        });
 
+        updateToolbarFor(activeFragment);
         requestNotificationPermissionIfNeeded();
     }
 
-    // ---------------------------------------------------------------
-    // Fragment communication (Tab 1 -> Tab 2)
-    // ---------------------------------------------------------------
-
-    @Override
-    public void onMovieSelected(Movie movie, boolean fromUserClick) {
-        // The automatic "default to first item" selection must not override
-        // an existing choice (e.g. after a refresh or a rotation).
-        if (!fromUserClick && hasSelection) {
+    /** Shows the target section and hides the previous one. */
+    private void switchTo(Fragment target) {
+        if (target == null || target == activeFragment) {
             return;
         }
-        hasSelection = true;
+        getSupportFragmentManager().beginTransaction()
+                .hide(activeFragment)
+                .show(target)
+                .commit();
+        activeFragment = target;
+        updateToolbarFor(target);
+    }
 
-        DetailsFragment details = pagerAdapter.getDetailsFragment();
-        if (details != null) {
-            details.updateMovieDetails(movie);
-        }
-        if (fromUserClick) {
-            viewPager.setCurrentItem(TabsPagerAdapter.TAB_DETAILS, true);
+    private void updateToolbarFor(Fragment section) {
+        if (section == tvHost) {
+            toolbarTitle.setText(R.string.title_tv);
+            toolbarSubtitle.setText(R.string.subtitle_tv);
+        } else if (section == searchFragment) {
+            toolbarTitle.setText(R.string.title_search);
+            toolbarSubtitle.setText(R.string.subtitle_search);
+        } else {
+            toolbarTitle.setText(R.string.now_showing);
+            toolbarSubtitle.setText(R.string.toolbar_subtitle);
         }
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_HAS_SELECTION, hasSelection);
+        String activeTag = TAG_MOVIES;
+        if (activeFragment == tvHost) {
+            activeTag = TAG_TV;
+        } else if (activeFragment == searchFragment) {
+            activeTag = TAG_SEARCH;
+        }
+        outState.putString(STATE_ACTIVE_TAG, activeTag);
+    }
+
+    // ---------------------------------------------------------------
+    // Search results -> the matching details tab
+    // ---------------------------------------------------------------
+
+    @Override
+    public void openMovieDetails(Movie movie) {
+        bottomNav.setSelectedItemId(R.id.nav_movies); // Triggers switchTo().
+        ((MoviesHostFragment) moviesHost).onMovieSelected(movie, true);
+    }
+
+    @Override
+    public void openTvDetails(TvSeries series) {
+        bottomNav.setSelectedItemId(R.id.nav_tv);
+        ((TvHostFragment) tvHost).onSeriesSelected(series, true);
     }
 
     // ---------------------------------------------------------------
@@ -95,66 +162,6 @@ public class MainActivity extends AppCompatActivity implements OnMovieSelectedLi
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
-
-        MenuItem searchItem = menu.findItem(R.id.action_search);
-        SearchView searchView = (SearchView) searchItem.getActionView();
-        searchView.setQueryHint(getString(R.string.search_hint));
-
-        // Restore an active search after a configuration change — BEFORE
-        // attaching the listeners, so the expand/setQuery events cannot
-        // accidentally clear the restored state.
-        MoviesFragment moviesForRestore = pagerAdapter.getMoviesFragment();
-        String activeQuery = moviesForRestore != null
-                ? moviesForRestore.getActiveSearchQuery() : null;
-        if (activeQuery != null && !activeQuery.isEmpty()) {
-            searchItem.expandActionView();
-            searchView.setQuery(activeQuery, false);
-            searchView.clearFocus();
-        }
-
-        // Server-side search: one network request per submitted query,
-        // not one per keystroke.
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String query) {
-                MoviesFragment movies = pagerAdapter.getMoviesFragment();
-                if (movies != null) {
-                    movies.submitSearch(query);
-                }
-                searchView.clearFocus(); // Hide the keyboard.
-                return true;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String newText) {
-                // No fetch per keystroke — but when the text is cleared,
-                // gracefully fall back to category browsing.
-                if (newText == null || newText.trim().isEmpty()) {
-                    MoviesFragment movies = pagerAdapter.getMoviesFragment();
-                    if (movies != null) {
-                        movies.clearSearch();
-                    }
-                }
-                return true;
-            }
-        });
-
-        // Closing the SearchView (X / back) also exits search mode.
-        searchItem.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
-            @Override
-            public boolean onMenuItemActionExpand(MenuItem item) {
-                return true;
-            }
-
-            @Override
-            public boolean onMenuItemActionCollapse(MenuItem item) {
-                MoviesFragment movies = pagerAdapter.getMoviesFragment();
-                if (movies != null) {
-                    movies.clearSearch();
-                }
-                return true;
-            }
-        });
         return true;
     }
 
@@ -162,9 +169,9 @@ public class MainActivity extends AppCompatActivity implements OnMovieSelectedLi
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_refresh) {
-            MoviesFragment movies = pagerAdapter.getMoviesFragment();
-            if (movies != null) {
-                movies.loadMovies();
+            // Refresh whichever section is currently visible.
+            if (activeFragment instanceof Refreshable) {
+                ((Refreshable) activeFragment).refreshContent();
             }
             return true;
         } else if (id == R.id.action_about) {

@@ -17,6 +17,17 @@ A dark-themed movie browsing app (TMDB API) built to satisfy the course requirem
 | 9 | (Optional) Pull-to-refresh | ✅ Done | `SwipeRefreshLayout` around the RecyclerView, pink spinner, re-runs `FetchMoviesTask` |
 | 10 | (Optional) Search/filter | ✅ Done | Toolbar `SearchView` → server-side `/search/movie` on submit (`MoviesFragment.submitSearch` / `clearSearch`), paginated like categories |
 
+## Phase 2 (branch: feat/phase-2-tv-shows)
+
+| Feature | Status | Where |
+|---------|--------|-------|
+| Bottom navigation (Movies / TV Shows / Search) | ✅ Done | `BottomNavigationView` in `activity_main.xml`; `MainActivity` swaps `MoviesHostFragment` / `TvHostFragment` / `SearchFragment` with show/hide (state preserved) |
+| Movies section keeps rubric architecture | ✅ Done | `MoviesHostFragment` hosts the required TabLayout + ViewPager (list/details) via `fragment_media_host.xml` |
+| TV discovery + genres + infinite scroll | ✅ Done | `TvFragment`, `TvSeriesAdapter`, `Genre.tvGenres()` (static TV genre ids); `/discover/tv` endpoints |
+| TV drill-down details (show → seasons → episodes) | ✅ Done | `TvDetailsFragment` + `SeasonAdapter`/`EpisodeAdapter`; `/tv/{id}`, `/tv/{id}/season/{n}`, `/tv/{id}/reviews` |
+| Dedicated Search tab (movies ⇄ TV toggle) | ✅ Done | `SearchFragment` with `MaterialButtonToggleGroup`; results open the matching details tab |
+| Shared networking helper | ✅ Done | `Api.get()` — single HttpURLConnection implementation used by every AsyncTask |
+
 ## Beyond the rubric (branch: feat/advanced-data-features)
 
 | Feature | Status | Where |

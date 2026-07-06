@@ -2008,11 +2008,15 @@
     <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
     <string name="character_counter_pattern" translatable="false">%1$d/%2$d</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="details_episodes_label">Episodes</string>
+    <string name="details_no_episodes">No episodes found for this season.</string>
     <string name="details_no_overview">No synopsis available yet.</string>
     <string name="details_no_reviews">No reviews available for this movie.</string>
+    <string name="details_no_seasons">No season information available.</string>
     <string name="details_overview_label">Overview</string>
     <string name="details_placeholder">Select a movie to see its details</string>
     <string name="details_reviews_label">Reviews</string>
+    <string name="details_seasons_label">Seasons</string>
     <string name="empty_results">No movies found</string>
     <string description="Screen reader announcement for when a checkbox is on error. [CHAR LIMIT=NONE]" name="error_a11y_label">
     Error: invalid
@@ -2135,11 +2139,14 @@
     <string name="mtrl_switch_track_path" translatable="false">M0,16 A16,16 0 0,1 16,0 H36 A16,16 0 0,1 36,32 H16 A16,16 0 0,1 0,16</string>
     <string description="Button text to indicate that the widget will ignore the user&apos;s selection [CHAR_LIMIT=16]" name="mtrl_timepicker_cancel">Cancel</string>
     <string description="Button text to indicate that the widget will save the user&apos;s selection [CHAR_LIMIT=16]" name="mtrl_timepicker_confirm">OK</string>
+    <string name="nav_movies">Movies</string>
+    <string name="nav_tv">TV Shows</string>
     <string name="notif_channel_desc">Alerts about movie data loading</string>
     <string name="notif_channel_name">CineNow updates</string>
     <string name="notif_error_text">Could not fetch movies. Check your connection and try again.</string>
     <string name="notif_error_title">Loading failed</string>
     <string name="notif_success_text">%1$d now-playing movies fetched from TMDB</string>
+    <string name="notif_success_text_tv">%1$d TV shows fetched from TMDB</string>
     <string name="notif_success_title">Movies loaded</string>
     <string name="now_showing">Now Showing…</string>
     <string name="password_toggle_content_description">Show password</string>
@@ -2149,18 +2156,27 @@
     <string name="path_password_strike_through" translatable="false">M3.27,4.27 L19.74,20.74</string>
     <string name="poster_desc">Movie poster</string>
     <string name="search_hint">Search movies…</string>
+    <string name="search_hint_all">Search TMDB…</string>
     <string name="search_menu_title">Search</string>
+    <string name="search_prompt">Search for movies and TV shows</string>
     <string name="searchbar_scrolling_view_behavior" translatable="false">
     com.google.android.material.search.SearchBar$ScrollingViewBehavior
   </string>
     <string description="Content description for the X button to clear text [CHAR_LIMIT=NONE]" name="searchview_clear_text_content_description">Clear text</string>
     <string description="Content description for the navigation button to return to the previous screen [CHAR_LIMIT=NONE]" name="searchview_navigation_content_description">Back</string>
+    <string name="season_episode_count">%1$d episodes</string>
     <string description="Title of the side sheet&apos;s accessibility pane that is spoken by TalkBack when the side sheet appears on screen. [CHAR_LIMIT=NONE]" name="side_sheet_accessibility_pane_title">Side Sheet</string>
     <string name="side_sheet_behavior" translatable="false">com.google.android.material.sidesheet.SideSheetBehavior</string>
     <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="subtitle_search">Search movies &amp; TV shows</string>
+    <string name="subtitle_tv">TV shows from TMDB</string>
     <string name="tab_details">Details</string>
     <string name="tab_movies">Movies</string>
+    <string name="tab_shows">Shows</string>
+    <string name="title_search">Find Something…</string>
+    <string name="title_tv">Now Streaming…</string>
     <string name="toolbar_subtitle">Movies from TMDB</string>
+    <string name="tv_details_placeholder">Select a show to see its details</string>
     <style name="AlertDialog.AppCompat" parent="Base.AlertDialog.AppCompat"/>
     <style name="AlertDialog.AppCompat.Light" parent="Base.AlertDialog.AppCompat.Light"/>
     <style name="Animation.AppCompat.Dialog" parent="Base.Animation.AppCompat.Dialog"/>
