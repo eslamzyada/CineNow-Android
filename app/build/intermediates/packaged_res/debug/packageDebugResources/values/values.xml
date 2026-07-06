@@ -17,7 +17,7 @@
     <string name="details_overview_label">Overview</string>
     <string name="details_placeholder">Select a movie to see its details</string>
     <string name="details_reviews_label">Reviews</string>
-    <string name="empty_results">No movies match your search</string>
+    <string name="empty_results">No movies found</string>
     <string name="error_loading">Couldn\'t load movies. Check your internet connection.</string>
     <string name="error_loading_more">Couldn\'t load more movies.</string>
     <string name="menu_about">About</string>

@@ -1,78 +1,74 @@
 [
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_ic_movie.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\ic_movie.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_ic_star.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/ic_star.xml"
+    },
+    {
+        "merged": "com.example.cinenow.app-debug-34:/layout_activity_main.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.cinenow.app-debug-34:/menu_main_menu.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/menu/main_menu.xml"
     },
     {
         "merged": "com.example.cinenow.app-debug-34:/layout_item_review.xml.flat",
         "source": "com.example.cinenow.app-main-36:/layout/item_review.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_ic_refresh.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\ic_refresh.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_genre_chip_bg.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/genre_chip_bg.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\layout_item_genre.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\layout\\item_genre.xml"
+        "merged": "com.example.cinenow.app-debug-34:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\color_genre_chip_text.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\color\\genre_chip_text.xml"
+        "merged": "com.example.cinenow.app-debug-34:/color_genre_chip_text.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/color/genre_chip_text.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\layout_fragment_movies.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\layout\\fragment_movies.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_ic_refresh.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "com.example.cinenow.app-debug-34:/layout_fragment_movies.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/layout/fragment_movies.xml"
+    },
+    {
+        "merged": "com.example.cinenow.app-debug-34:/layout_item_genre.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/layout/item_genre.xml"
     },
     {
         "merged": "com.example.cinenow.app-debug-34:/layout_fragment_details.xml.flat",
         "source": "com.example.cinenow.app-main-36:/layout/fragment_details.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\layout_fragment_details.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\layout\\fragment_details.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_ic_search.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/ic_search.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_ic_launcher_foreground.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\ic_launcher_foreground.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\layout_activity_main.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\layout\\activity_main.xml"
+        "merged": "com.example.cinenow.app-debug-34:/layout_item_movie.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/layout/item_movie.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_ic_search.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\ic_search.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_ic_movie_dim.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/ic_movie_dim.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\layout_item_movie.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\layout\\item_movie.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_poster_placeholder.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/poster_placeholder.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_ic_star.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\ic_star.xml"
+        "merged": "com.example.cinenow.app-debug-34:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_genre_chip_bg.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\genre_chip_bg.xml"
-    },
-    {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
-    },
-    {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\menu_main_menu.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\menu\\main_menu.xml"
-    },
-    {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_poster_placeholder.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\poster_placeholder.xml"
-    },
-    {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\drawable_ic_movie_dim.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\drawable\\ic_movie_dim.xml"
-    },
-    {
-        "merged": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-debug-34:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "C:\\Users\\MS\\.gradle\\daemon\\8.10.2\\com.example.cinenow.app-main-36:\\mipmap-anydpi-v26\\ic_launcher.xml"
+        "merged": "com.example.cinenow.app-debug-34:/drawable_ic_movie.xml.flat",
+        "source": "com.example.cinenow.app-main-36:/drawable/ic_movie.xml"
     }
 ]

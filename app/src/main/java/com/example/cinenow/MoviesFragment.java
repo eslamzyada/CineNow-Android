@@ -23,22 +23,27 @@ import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Tab 1 — fetches movies from the TMDB API with an AsyncTask (course
- * requirement) and shows them in a RecyclerView grid. Features: genre
- * category chips, infinite scrolling (pagination), pull-to-refresh and
- * search filtering.
+ * requirement) and shows them in a RecyclerView grid. Three server-side
+ * data sources share one pipeline: now_playing ("All" chip), genre
+ * discover queries, and full-text search — all with infinite scrolling
+ * pagination and pull-to-refresh.
  */
 public class MoviesFragment extends Fragment {
 
     private static final String API_BASE_URL = "https://api.themoviedb.org/3";
     private static final String STATE_GENRE_ID = "state_genre_id";
+    private static final String STATE_SEARCH_QUERY = "state_search_query";
     /** Trigger the next page when within this many items of the bottom. */
     private static final int PAGINATION_THRESHOLD = 5;
 
@@ -51,6 +56,8 @@ public class MoviesFragment extends Fragment {
 
     /** Currently selected category. The first entry ("All") = now_playing. */
     private Genre currentGenre = Genre.defaultGenres().get(0);
+    /** Active server-side search query, or null when browsing categories. */
+    private String currentSearchQuery = null;
 
     /** Pagination state. */
     private boolean isLoading = false;
@@ -86,10 +93,12 @@ public class MoviesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Restore the selected category after a configuration change.
+        // Restore the selected category and search query after a
+        // configuration change.
         if (savedInstanceState != null) {
             currentGenre = findGenreById(
                     savedInstanceState.getInt(STATE_GENRE_ID, Genre.ALL_ID));
+            currentSearchQuery = savedInstanceState.getString(STATE_SEARCH_QUERY);
         }
 
         swipeRefresh = view.findViewById(R.id.movies_swipe_refresh);
@@ -112,16 +121,15 @@ public class MoviesFragment extends Fragment {
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         recyclerView.setAdapter(adapter);
 
-        // Infinite scrolling: fetch the next page near the bottom.
+        // Infinite scrolling: fetch the next page near the bottom. Works for
+        // now_playing, genre discover AND search results alike.
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
                 if (dy <= 0) {
                     return; // Only react to downward scrolling.
                 }
-                // Paused while a request is running, while a search query is
-                // filtering the list, or when TMDB has no more pages.
-                if (isLoading || adapter.hasActiveQuery() || currentPage >= totalPages) {
+                if (isLoading || currentPage >= totalPages) {
                     return;
                 }
                 GridLayoutManager layoutManager = (GridLayoutManager) rv.getLayoutManager();
@@ -150,6 +158,7 @@ public class MoviesFragment extends Fragment {
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(STATE_GENRE_ID, currentGenre.getId());
+        outState.putString(STATE_SEARCH_QUERY, currentSearchQuery);
     }
 
     private Genre findGenreById(int id) {
@@ -161,18 +170,70 @@ public class MoviesFragment extends Fragment {
         return Genre.defaultGenres().get(0);
     }
 
-    /** Switches category: clears the grid, shows the loader, refetches. */
+    // ---------------------------------------------------------------
+    // Data source switching (genres + server-side search)
+    // ---------------------------------------------------------------
+
+    /** Switches category. Tapping a chip also exits search mode. */
     private void onGenreSelected(Genre genre) {
         currentGenre = genre;
+        currentSearchQuery = null;
+        startFreshLoad();
+    }
+
+    /** Runs a server-side search for the given query (page 1). */
+    public void submitSearch(String query) {
+        String trimmed = query == null ? "" : query.trim();
+        if (trimmed.isEmpty()) {
+            clearSearch();
+            return;
+        }
+        currentSearchQuery = trimmed;
+        startFreshLoad();
+    }
+
+    /** Exits search mode and reloads the selected category. Idempotent:
+     *  SearchView fires several clear/collapse events, only the first
+     *  one triggers a reload. */
+    public void clearSearch() {
+        if (currentSearchQuery == null || currentSearchQuery.isEmpty()) {
+            return;
+        }
+        currentSearchQuery = null;
+        startFreshLoad();
+    }
+
+    /** Used by MainActivity to restore the SearchView text after rotation. */
+    @Nullable
+    public String getActiveSearchQuery() {
+        return currentSearchQuery;
+    }
+
+    /** Clears the grid, hides the empty state and fetches page 1. */
+    private void startFreshLoad() {
         emptyView.setVisibility(View.GONE);
         adapter.setMovies(new ArrayList<>());
         loadMovies();
     }
 
-    /** Builds the endpoint URL for the selected category and given page. */
+    // ---------------------------------------------------------------
+    // Networking
+    // ---------------------------------------------------------------
+
+    /** Builds the endpoint URL for the active data source and given page. */
     private String buildRequestUrl(int page) {
         String url;
-        if (currentGenre.isAll()) {
+        if (currentSearchQuery != null && !currentSearchQuery.isEmpty()) {
+            String encoded;
+            try {
+                // Encode so spaces and special characters can't break the URL.
+                encoded = URLEncoder.encode(currentSearchQuery, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                encoded = currentSearchQuery; // Unreachable: UTF-8 always exists.
+            }
+            url = API_BASE_URL + "/search/movie?api_key=" + BuildConfig.TMDB_API_KEY
+                    + "&query=" + encoded;
+        } else if (currentGenre.isAll()) {
             url = API_BASE_URL + "/movie/now_playing?api_key=" + BuildConfig.TMDB_API_KEY;
         } else {
             url = API_BASE_URL + "/discover/movie?api_key=" + BuildConfig.TMDB_API_KEY
@@ -182,8 +243,8 @@ public class MoviesFragment extends Fragment {
         return url + "&page=" + page;
     }
 
-    /** Fresh load (page 1) of the active category. Called on start, by the
-     *  Refresh menu item, by pull-to-refresh, and on genre chip taps. */
+    /** Fresh load (page 1) of the active data source. Called on start, by
+     *  the Refresh menu item, by pull-to-refresh, chip taps and searches. */
     public void loadMovies() {
         currentPage = 1;
         new FetchMoviesTask().execute();
@@ -193,15 +254,6 @@ public class MoviesFragment extends Fragment {
     private void loadNextPage() {
         currentPage++;
         new FetchMoviesTask().execute();
-    }
-
-    /** Called by MainActivity when the toolbar SearchView text changes. */
-    public void filterMovies(String query) {
-        if (adapter == null) {
-            return;
-        }
-        adapter.filter(query);
-        updateEmptyState();
     }
 
     private void updateEmptyState() {
@@ -217,9 +269,11 @@ public class MoviesFragment extends Fragment {
     private class FetchMoviesTask extends AsyncTask<Void, Void, String> {
 
         // Snapshots taken on the main thread at creation time, so a genre
-        // switch or refresh mid-flight cannot cross-wire this request.
+        // switch, new search or refresh mid-flight cannot cross-wire this
+        // request with the current UI state.
         private final int requestPage = currentPage;
         private final int requestGenreId = currentGenre.getId();
+        private final String requestQuery = currentSearchQuery;
         private final String requestUrl = buildRequestUrl(currentPage);
 
         @Override
@@ -277,9 +331,11 @@ public class MoviesFragment extends Fragment {
             progressBar.setVisibility(View.GONE);
             swipeRefresh.setRefreshing(false);
 
-            // A genre switch or refresh started after this request did —
-            // its response is stale, so drop it silently.
-            if (requestGenreId != currentGenre.getId() || requestPage != currentPage) {
+            // A genre switch, new search or refresh started after this
+            // request did — its response is stale, so drop it silently.
+            if (requestGenreId != currentGenre.getId()
+                    || requestPage != currentPage
+                    || !Objects.equals(requestQuery, currentSearchQuery)) {
                 return;
             }
 
@@ -293,7 +349,7 @@ public class MoviesFragment extends Fragment {
                 totalPages = new JSONObject(json).optInt("total_pages", Integer.MAX_VALUE);
 
                 if (requestPage == 1) {
-                    adapter.setMovies(movies); // Re-applies any active search query.
+                    adapter.setMovies(movies);
                 } else {
                     adapter.appendMovies(movies); // Seamless infinite scroll.
                 }

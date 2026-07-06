@@ -17,7 +17,7 @@
     <!-- Options menu -->
     <string name="menu_search">Search</string>
     <string name="search_hint">Search movies…</string>
-    <string name="empty_results">No movies match your search</string>
+    <string name="empty_results">No movies found</string>
     <string name="menu_refresh">Refresh</string>
     <string name="menu_about">About</string>
     <string name="about_message">CineNow — Mobile App Development 2 final project.\n\nMovie data provided by The Movie Database (TMDB).</string>

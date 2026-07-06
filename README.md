@@ -15,7 +15,7 @@ A dark-themed movie browsing app (TMDB API) built to satisfy the course requirem
 | 7 | At least one menu | ✅ Done | Options Menu (`main_menu.xml`): Refresh action + About dialog in `MainActivity` |
 | 8 | Notification on API success AND on API failure | ✅ Done | `NotificationHelper` (channel `cinenow_updates`), runtime permission requested in `MainActivity` |
 | 9 | (Optional) Pull-to-refresh | ✅ Done | `SwipeRefreshLayout` around the RecyclerView, pink spinner, re-runs `FetchMoviesTask` |
-| 10 | (Optional) Search/filter | ✅ Done | Toolbar `SearchView` → `MoviesFragment.filterMovies` → case-insensitive title filter in `MovieAdapter` |
+| 10 | (Optional) Search/filter | ✅ Done | Toolbar `SearchView` → server-side `/search/movie` on submit (`MoviesFragment.submitSearch` / `clearSearch`), paginated like categories |
 
 ## Beyond the rubric (branch: feat/advanced-data-features)
 
@@ -24,6 +24,7 @@ A dark-themed movie browsing app (TMDB API) built to satisfy the course requirem
 | Categories (genre chips) | ✅ Done | `Genre`, `GenreAdapter`, horizontal chip RecyclerView in `fragment_movies.xml`; "All" → `now_playing`, others → `/discover/movie?with_genres={id}` |
 | Pagination (infinite scroll) | ✅ Done | `OnScrollListener` in `MoviesFragment`; `&page=N` appended to the active endpoint, results appended via `MovieAdapter.appendMovies`; paused during search; stops at TMDB `total_pages` |
 | Genre survives rotation | ✅ Done | `onSaveInstanceState` in `MoviesFragment` + selected-chip restore in `GenreAdapter` |
+| Server-side search | ✅ Done | `/search/movie?query=` (URL-encoded) replaces client-side filtering; search results paginate; query survives rotation (fragment state + SearchView restore in `MainActivity`) |
 | Movie reviews in Details | ✅ Done | `Review`, `ReviewAdapter`, `item_review.xml`; nested RecyclerView in `fragment_details.xml`; `FetchReviewsTask` in `DetailsFragment` → `/movie/{id}/reviews` |
 
 ## Tech notes

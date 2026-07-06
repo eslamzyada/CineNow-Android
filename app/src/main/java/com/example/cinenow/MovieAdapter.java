@@ -16,9 +16,9 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Binds Movie objects to the custom poster cards (item_movie.xml)
- * shown in the RecyclerView grid of Tab 1. Supports case-insensitive
- * title filtering for the search feature.
+ * Binds Movie objects to the custom poster cards (item_movie.xml) shown
+ * in the RecyclerView grid of Tab 1. Holds exactly what the network
+ * returned — searching and category filtering happen server-side.
  */
 public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHolder> {
 
@@ -27,56 +27,25 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
         void onMovieClick(Movie movie);
     }
 
-    /** Currently displayed (possibly filtered) movies. */
     private final List<Movie> movies = new ArrayList<>();
-    /** Full unfiltered copy of the fetched data. */
-    private final List<Movie> moviesFull = new ArrayList<>();
-
     private final OnMovieClickListener listener;
-    private String currentQuery = "";
 
     public MovieAdapter(OnMovieClickListener listener) {
         this.listener = listener;
     }
 
-    /** Replaces the data set; an active search query is re-applied. */
+    /** Replaces the whole data set (page-1 loads). */
     public void setMovies(List<Movie> newMovies) {
-        moviesFull.clear();
-        moviesFull.addAll(newMovies);
-        applyFilter();
-    }
-
-    /** Appends a page of results to the existing data (infinite scroll). */
-    public void appendMovies(List<Movie> newMovies) {
-        moviesFull.addAll(newMovies);
-        applyFilter();
-    }
-
-    /** Shows only movies whose title contains the query (case-insensitive). */
-    public void filter(String query) {
-        currentQuery = query == null ? "" : query.trim();
-        applyFilter();
-    }
-
-    /** True while a search query is filtering the list (pagination pauses). */
-    public boolean hasActiveQuery() {
-        return !currentQuery.isEmpty();
-    }
-
-    private void applyFilter() {
         movies.clear();
-        if (currentQuery.isEmpty()) {
-            movies.addAll(moviesFull);
-        } else {
-            String q = currentQuery.toLowerCase(Locale.ROOT);
-            for (Movie movie : moviesFull) {
-                if (movie.getTitle() != null
-                        && movie.getTitle().toLowerCase(Locale.ROOT).contains(q)) {
-                    movies.add(movie);
-                }
-            }
-        }
+        movies.addAll(newMovies);
         notifyDataSetChanged();
+    }
+
+    /** Appends a page of results to the bottom (infinite scroll). */
+    public void appendMovies(List<Movie> newMovies) {
+        int start = movies.size();
+        movies.addAll(newMovies);
+        notifyItemRangeInserted(start, newMovies.size());
     }
 
     @NonNull

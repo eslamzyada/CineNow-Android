@@ -96,21 +96,61 @@ public class MainActivity extends AppCompatActivity implements OnMovieSelectedLi
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
 
-        // Optional extra: SearchView filtering the movie list live.
         MenuItem searchItem = menu.findItem(R.id.action_search);
         SearchView searchView = (SearchView) searchItem.getActionView();
         searchView.setQueryHint(getString(R.string.search_hint));
+
+        // Restore an active search after a configuration change — BEFORE
+        // attaching the listeners, so the expand/setQuery events cannot
+        // accidentally clear the restored state.
+        MoviesFragment moviesForRestore = pagerAdapter.getMoviesFragment();
+        String activeQuery = moviesForRestore != null
+                ? moviesForRestore.getActiveSearchQuery() : null;
+        if (activeQuery != null && !activeQuery.isEmpty()) {
+            searchItem.expandActionView();
+            searchView.setQuery(activeQuery, false);
+            searchView.clearFocus();
+        }
+
+        // Server-side search: one network request per submitted query,
+        // not one per keystroke.
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                return false; // Live filtering already happens per keystroke.
+                MoviesFragment movies = pagerAdapter.getMoviesFragment();
+                if (movies != null) {
+                    movies.submitSearch(query);
+                }
+                searchView.clearFocus(); // Hide the keyboard.
+                return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
+                // No fetch per keystroke — but when the text is cleared,
+                // gracefully fall back to category browsing.
+                if (newText == null || newText.trim().isEmpty()) {
+                    MoviesFragment movies = pagerAdapter.getMoviesFragment();
+                    if (movies != null) {
+                        movies.clearSearch();
+                    }
+                }
+                return true;
+            }
+        });
+
+        // Closing the SearchView (X / back) also exits search mode.
+        searchItem.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
+            @Override
+            public boolean onMenuItemActionExpand(MenuItem item) {
+                return true;
+            }
+
+            @Override
+            public boolean onMenuItemActionCollapse(MenuItem item) {
                 MoviesFragment movies = pagerAdapter.getMoviesFragment();
                 if (movies != null) {
-                    movies.filterMovies(newText);
+                    movies.clearSearch();
                 }
                 return true;
             }
