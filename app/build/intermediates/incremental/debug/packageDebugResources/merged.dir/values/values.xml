@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0B0B0F</color>
+    <color name="card">#1C1C23</color>
+    <color name="ic_launcher_background">#0B0B0F</color>
+    <color name="pink">#FF2E63</color>
+    <color name="pink_dark">#C2184A</color>
+    <color name="surface">#17171C</color>
+    <color name="text_primary">#F5F5F7</color>
+    <color name="text_secondary">#9A9AA5</color>
+    <color name="white">#FFFFFF</color>
+    <string name="about_message">CineNow — Mobile App Development 2 final project.\n\nMovie data provided by The Movie Database (TMDB).</string>
+    <string name="app_name">CineNow</string>
+    <string name="details_no_overview">No synopsis available yet.</string>
+    <string name="details_overview_label">Overview</string>
+    <string name="details_placeholder">Select a movie to see its details</string>
+    <string name="empty_results">No movies match your search</string>
+    <string name="error_loading">Couldn\'t load movies. Check your internet connection.</string>
+    <string name="menu_about">About</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_search">Search</string>
+    <string name="notif_channel_desc">Alerts about movie data loading</string>
+    <string name="notif_channel_name">CineNow updates</string>
+    <string name="notif_error_text">Could not fetch movies. Check your connection and try again.</string>
+    <string name="notif_error_title">Loading failed</string>
+    <string name="notif_success_text">%1$d now-playing movies fetched from TMDB</string>
+    <string name="notif_success_title">Movies loaded</string>
+    <string name="now_showing">Now Showing…</string>
+    <string name="poster_desc">Movie poster</string>
+    <string name="search_hint">Search movies…</string>
+    <string name="tab_details">Details</string>
+    <string name="tab_movies">Movies</string>
+    <string name="toolbar_subtitle">Movies from TMDB</string>
+    <style name="TextAppearance.CineNow.Tab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+    <style name="Theme.CineNow" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/pink</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/pink</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+    </style>
+</resources>

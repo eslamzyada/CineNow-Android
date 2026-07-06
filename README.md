@@ -1,0 +1,35 @@
+# CineNow — Mobile App Development 2 Final Project
+
+A dark-themed movie browsing app (TMDB API) built to satisfy the course requirements.
+
+## Requirement checklist
+
+| # | Requirement | Status | Where |
+|---|-------------|--------|-------|
+| 1 | TabLayout + ViewPager with exactly 2 Fragments | ✅ Done | `MainActivity`, `TabsPagerAdapter`, `activity_main.xml` |
+| 2 | Tab 1: RecyclerView list from API (no ListView/ScrollView) | ✅ Done | `MoviesFragment`, `MovieAdapter`, `fragment_movies.xml` |
+| 3 | Tab 2: Details of selected item (defaults to first), data passed between Fragments | ✅ Done | `OnMovieSelectedListener` → `MainActivity.onMovieSelected` → `DetailsFragment.updateMovieDetails`; first item auto-selected after fetch |
+| 4 | API fetch with AsyncTask (no dummy data) | ✅ Done | `FetchMoviesTask` in `MoviesFragment` → TMDB `now_playing`, key injected via `BuildConfig` from `local.properties` |
+| 5 | ProgressBar while loading | ✅ Done | `fragment_movies.xml` (`movies_progress`) |
+| 6 | Material Design UI + at least one custom UI element | ✅ Done | Dark cinema theme (`themes.xml`) + custom poster CardView (`item_movie.xml`) with pink rating accent |
+| 7 | At least one menu | ✅ Done | Options Menu (`main_menu.xml`): Refresh action + About dialog in `MainActivity` |
+| 8 | Notification on API success AND on API failure | ✅ Done | `NotificationHelper` (channel `cinenow_updates`), runtime permission requested in `MainActivity` |
+| 9 | (Optional) Pull-to-refresh | ✅ Done | `SwipeRefreshLayout` around the RecyclerView, pink spinner, re-runs `FetchMoviesTask` |
+| 10 | (Optional) Search/filter | ✅ Done | Toolbar `SearchView` → `MoviesFragment.filterMovies` → case-insensitive title filter in `MovieAdapter` |
+
+## Tech notes
+
+- **Language:** Java · **Min SDK:** 26 · **Target/Compile SDK:** 35
+- **Gradle:** 8.10.2 · **AGP:** 8.7.3 (build with Android Studio's bundled JDK 21)
+- Classic `androidx.viewpager.widget.ViewPager` + `FragmentPagerAdapter` (as required — not ViewPager2)
+- Design reference: dark cinema UI — near-black background `#0B0B0F`, hot-pink accent `#FF2E63`
+
+## Build & run
+
+Open the folder in Android Studio and press **Run**, or from a terminal:
+
+```
+gradlew.bat assembleDebug
+```
+
+(If building from a plain terminal, set `JAVA_HOME` to a JDK 17–21, e.g. Android Studio's `jbr` folder.)

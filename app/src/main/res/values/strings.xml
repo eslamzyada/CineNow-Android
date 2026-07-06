@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CineNow</string>
+
+    <string name="now_showing">Now Showing…</string>
+    <string name="toolbar_subtitle">Movies from TMDB</string>
+
+    <string name="tab_movies">Movies</string>
+    <string name="tab_details">Details</string>
+
+    <string name="details_placeholder">Select a movie to see its details</string>
+    <string name="details_overview_label">Overview</string>
+    <string name="details_no_overview">No synopsis available yet.</string>
+
+    <!-- Options menu -->
+    <string name="menu_search">Search</string>
+    <string name="search_hint">Search movies…</string>
+    <string name="empty_results">No movies match your search</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_about">About</string>
+    <string name="about_message">CineNow — Mobile App Development 2 final project.\n\nMovie data provided by The Movie Database (TMDB).</string>
+    <string name="poster_desc">Movie poster</string>
+    <string name="error_loading">Couldn\'t load movies. Check your internet connection.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">CineNow updates</string>
+    <string name="notif_channel_desc">Alerts about movie data loading</string>
+    <string name="notif_success_title">Movies loaded</string>
+    <string name="notif_success_text">%1$d now-playing movies fetched from TMDB</string>
+    <string name="notif_error_title">Loading failed</string>
+    <string name="notif_error_text">Could not fetch movies. Check your connection and try again.</string>
+</resources>
