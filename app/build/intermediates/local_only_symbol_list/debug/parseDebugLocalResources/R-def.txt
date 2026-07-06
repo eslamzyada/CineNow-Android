@@ -2,6 +2,8 @@ R_DEF: Internal format may change without notice
 local
 color background
 color card
+color chip_stroke
+color genre_chip_text
 color ic_launcher_background
 color pink
 color pink_dark
@@ -9,6 +11,7 @@ color surface
 color text_primary
 color text_secondary
 color white
+drawable genre_chip_bg
 drawable ic_launcher_foreground
 drawable ic_movie
 drawable ic_movie_dim
@@ -25,7 +28,10 @@ id details_overview
 id details_placeholder
 id details_rating
 id details_release
+id details_reviews
+id details_reviews_empty
 id details_title
+id genres_recycler
 id movie_poster
 id movie_rating
 id movie_title
@@ -34,6 +40,8 @@ id movies_empty
 id movies_progress
 id movies_recycler
 id movies_swipe_refresh
+id review_author
+id review_content
 id tab_layout
 id toolbar
 id toolbar_subtitle
@@ -42,17 +50,22 @@ id view_pager
 layout activity_main
 layout fragment_details
 layout fragment_movies
+layout item_genre
 layout item_movie
+layout item_review
 menu main_menu
 mipmap ic_launcher
 mipmap ic_launcher_round
 string about_message
 string app_name
 string details_no_overview
+string details_no_reviews
 string details_overview_label
 string details_placeholder
+string details_reviews_label
 string empty_results
 string error_loading
+string error_loading_more
 string menu_about
 string menu_refresh
 string menu_search

@@ -11,6 +11,8 @@
     <string name="details_placeholder">Select a movie to see its details</string>
     <string name="details_overview_label">Overview</string>
     <string name="details_no_overview">No synopsis available yet.</string>
+    <string name="details_reviews_label">Reviews</string>
+    <string name="details_no_reviews">No reviews available for this movie.</string>
 
     <!-- Options menu -->
     <string name="menu_search">Search</string>
@@ -21,6 +23,7 @@
     <string name="about_message">CineNow — Mobile App Development 2 final project.\n\nMovie data provided by The Movie Database (TMDB).</string>
     <string name="poster_desc">Movie poster</string>
     <string name="error_loading">Couldn\'t load movies. Check your internet connection.</string>
+    <string name="error_loading_more">Couldn\'t load more movies.</string>
 
     <!-- Notifications -->
     <string name="notif_channel_name">CineNow updates</string>

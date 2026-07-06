@@ -655,6 +655,7 @@
     <color name="cardview_light_background">#FFFFFFFF</color>
     <color name="cardview_shadow_end_color">#03000000</color>
     <color name="cardview_shadow_start_color">#37000000</color>
+    <color name="chip_stroke">#2A2A33</color>
     <color name="design_bottom_navigation_shadow_color">#14000000</color>
     <color name="design_dark_default_color_background">#121212</color>
     <color name="design_dark_default_color_error">#CF6679</color>
@@ -2008,14 +2009,17 @@
     <string name="character_counter_pattern" translatable="false">%1$d/%2$d</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
     <string name="details_no_overview">No synopsis available yet.</string>
+    <string name="details_no_reviews">No reviews available for this movie.</string>
     <string name="details_overview_label">Overview</string>
     <string name="details_placeholder">Select a movie to see its details</string>
+    <string name="details_reviews_label">Reviews</string>
     <string name="empty_results">No movies match your search</string>
     <string description="Screen reader announcement for when a checkbox is on error. [CHAR LIMIT=NONE]" name="error_a11y_label">
     Error: invalid
   </string>
     <string name="error_icon_content_description">Error</string>
     <string name="error_loading">Couldn\'t load movies. Check your internet connection.</string>
+    <string name="error_loading_more">Couldn\'t load more movies.</string>
     <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
     <string name="fab_transformation_scrim_behavior" translatable="false">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
     <string name="fab_transformation_sheet_behavior" translatable="false">com.google.android.material.transformation.FabTransformationSheetBehavior</string>

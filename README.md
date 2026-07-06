@@ -17,6 +17,15 @@ A dark-themed movie browsing app (TMDB API) built to satisfy the course requirem
 | 9 | (Optional) Pull-to-refresh | ✅ Done | `SwipeRefreshLayout` around the RecyclerView, pink spinner, re-runs `FetchMoviesTask` |
 | 10 | (Optional) Search/filter | ✅ Done | Toolbar `SearchView` → `MoviesFragment.filterMovies` → case-insensitive title filter in `MovieAdapter` |
 
+## Beyond the rubric (branch: feat/advanced-data-features)
+
+| Feature | Status | Where |
+|---------|--------|-------|
+| Categories (genre chips) | ✅ Done | `Genre`, `GenreAdapter`, horizontal chip RecyclerView in `fragment_movies.xml`; "All" → `now_playing`, others → `/discover/movie?with_genres={id}` |
+| Pagination (infinite scroll) | ✅ Done | `OnScrollListener` in `MoviesFragment`; `&page=N` appended to the active endpoint, results appended via `MovieAdapter.appendMovies`; paused during search; stops at TMDB `total_pages` |
+| Genre survives rotation | ✅ Done | `onSaveInstanceState` in `MoviesFragment` + selected-chip restore in `GenreAdapter` |
+| Movie reviews in Details | ✅ Done | `Review`, `ReviewAdapter`, `item_review.xml`; nested RecyclerView in `fragment_details.xml`; `FetchReviewsTask` in `DetailsFragment` → `/movie/{id}/reviews` |
+
 ## Tech notes
 
 - **Language:** Java · **Min SDK:** 26 · **Target/Compile SDK:** 35

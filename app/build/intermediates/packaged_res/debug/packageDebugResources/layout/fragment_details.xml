@@ -120,6 +120,36 @@
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="15sp" />
+
+            <!-- Reviews section (extra feature) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:letterSpacing="0.05"
+                android:text="@string/details_reviews_label"
+                android:textColor="@color/pink"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- nestedScrollingEnabled=false lets the parent ScrollView own
+                 the scrolling, so the nested list expands to full height -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/details_reviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false" />
+
+            <TextView
+                android:id="@+id/details_reviews_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/details_no_reviews"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

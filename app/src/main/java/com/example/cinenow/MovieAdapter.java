@@ -46,10 +46,21 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
         applyFilter();
     }
 
+    /** Appends a page of results to the existing data (infinite scroll). */
+    public void appendMovies(List<Movie> newMovies) {
+        moviesFull.addAll(newMovies);
+        applyFilter();
+    }
+
     /** Shows only movies whose title contains the query (case-insensitive). */
     public void filter(String query) {
         currentQuery = query == null ? "" : query.trim();
         applyFilter();
+    }
+
+    /** True while a search query is filtering the list (pagination pauses). */
+    public boolean hasActiveQuery() {
+        return !currentQuery.isEmpty();
     }
 
     private void applyFilter() {

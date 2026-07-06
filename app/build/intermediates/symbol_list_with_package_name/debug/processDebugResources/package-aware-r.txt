@@ -1378,6 +1378,7 @@ color cardview_dark_background
 color cardview_light_background
 color cardview_shadow_end_color
 color cardview_shadow_start_color
+color chip_stroke
 color design_bottom_navigation_shadow_color
 color design_box_stroke_color
 color design_dark_default_color_background
@@ -1424,6 +1425,7 @@ color error_color_material_dark
 color error_color_material_light
 color foreground_material_dark
 color foreground_material_light
+color genre_chip_text
 color highlighted_text_material_dark
 color highlighted_text_material_light
 color ic_launcher_background
@@ -3008,6 +3010,7 @@ drawable design_ic_visibility
 drawable design_ic_visibility_off
 drawable design_password_eye
 drawable design_snackbar_background
+drawable genre_chip_bg
 drawable ic_arrow_back_black_24
 drawable ic_call_answer
 drawable ic_call_answer_low
@@ -3267,6 +3270,8 @@ id details_overview
 id details_placeholder
 id details_rating
 id details_release
+id details_reviews
+id details_reviews_empty
 id details_title
 id dialog_button
 id dimensions
@@ -3319,6 +3324,7 @@ id forever
 id fragment_container_view_tag
 id frost
 id fullscreen_header
+id genres_recycler
 id ghost_view
 id ghost_view_holder
 id glide_custom_view_target_tag
@@ -3491,6 +3497,8 @@ id ratio
 id rectangles
 id report_drawn
 id reverseSawtooth
+id review_author
+id review_content
 id right
 id rightToLeft
 id right_icon
@@ -3770,7 +3778,9 @@ layout fragment_details
 layout fragment_movies
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
+layout item_genre
 layout item_movie
+layout item_review
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title
@@ -3885,12 +3895,15 @@ string character_counter_overflowed_content_description
 string character_counter_pattern
 string clear_text_end_icon_content_description
 string details_no_overview
+string details_no_reviews
 string details_overview_label
 string details_placeholder
+string details_reviews_label
 string empty_results
 string error_a11y_label
 string error_icon_content_description
 string error_loading
+string error_loading_more
 string exposed_dropdown_menu_content_description
 string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
