@@ -11,6 +11,38 @@
 
     <string name="nav_movies">Movies</string>
     <string name="nav_tv">TV Shows</string>
+    <string name="nav_profile">Profile</string>
+    <string name="title_profile">My CineNow…</string>
+    <string name="subtitle_profile">Profile, watchlist &amp; reviews</string>
+
+    <!-- Profile / authentication -->
+    <string name="profile_welcome_title">Welcome to CineNow</string>
+    <string name="profile_welcome_sub">Sign in to keep a watchlist and write your own reviews</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Login</string>
+    <string name="action_register">Register New Account</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="profile_welcome_back">Welcome back</string>
+    <string name="watchlist_header">My Watchlist</string>
+    <string name="reviews_header">My Reviews</string>
+    <string name="watchlist_empty">Nothing in your watchlist yet. Tap the bookmark on any movie or show.</string>
+    <string name="reviews_empty">You haven\'t written any reviews yet.</string>
+    <string name="auth_fill_fields">Please enter both email and password.</string>
+    <string name="auth_failed">Authentication failed. Please try again.</string>
+
+    <!-- Watchlist & custom reviews (Firestore) -->
+    <string name="watchlist_login_required">Please log in to use your watchlist.</string>
+    <string name="review_login_required">Please log in to write reviews.</string>
+    <string name="watchlist_added">Added to your watchlist</string>
+    <string name="watchlist_removed">Removed from your watchlist</string>
+    <string name="watchlist_failed">Couldn\'t update your watchlist. Try again.</string>
+    <string name="action_write_review">Write a Review</string>
+    <string name="review_dialog_title">Review: %1$s</string>
+    <string name="review_hint">Your review</string>
+    <string name="action_submit">Submit</string>
+    <string name="review_saved">Review saved</string>
+    <string name="review_failed">Couldn\'t save your review. Try again.</string>
 
     <string name="tab_movies">Movies</string>
     <string name="tab_shows">Shows</string>

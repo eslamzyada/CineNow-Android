@@ -33,12 +33,14 @@ public class MainActivity extends AppCompatActivity
     private static final String TAG_MOVIES = "host_movies";
     private static final String TAG_TV = "host_tv";
     private static final String TAG_SEARCH = "host_search";
+    private static final String TAG_PROFILE = "host_profile";
     private static final String STATE_ACTIVE_TAG = "state_active_tag";
 
     private BottomNavigationView bottomNav;
     private Fragment moviesHost;
     private Fragment tvHost;
     private Fragment searchFragment;
+    private Fragment profileFragment;
     private Fragment activeFragment;
     private TextView toolbarTitle;
     private TextView toolbarSubtitle;
@@ -62,7 +64,8 @@ public class MainActivity extends AppCompatActivity
             moviesHost = new MoviesHostFragment();
             tvHost = new TvHostFragment();
             searchFragment = new SearchFragment();
-            // All three sections are added once and shown/hidden afterwards,
+            profileFragment = new ProfileFragment();
+            // All sections are added once and shown/hidden afterwards,
             // so their state (scroll position, loaded pages) is preserved
             // when the user switches between them.
             fm.beginTransaction()
@@ -71,12 +74,15 @@ public class MainActivity extends AppCompatActivity
                     .hide(tvHost)
                     .add(R.id.nav_container, searchFragment, TAG_SEARCH)
                     .hide(searchFragment)
+                    .add(R.id.nav_container, profileFragment, TAG_PROFILE)
+                    .hide(profileFragment)
                     .commit();
             activeFragment = moviesHost;
         } else {
             moviesHost = fm.findFragmentByTag(TAG_MOVIES);
             tvHost = fm.findFragmentByTag(TAG_TV);
             searchFragment = fm.findFragmentByTag(TAG_SEARCH);
+            profileFragment = fm.findFragmentByTag(TAG_PROFILE);
             String activeTag = savedInstanceState.getString(STATE_ACTIVE_TAG, TAG_MOVIES);
             activeFragment = fm.findFragmentByTag(activeTag);
             if (activeFragment == null) {
@@ -93,6 +99,8 @@ public class MainActivity extends AppCompatActivity
                 switchTo(tvHost);
             } else if (id == R.id.nav_search) {
                 switchTo(searchFragment);
+            } else if (id == R.id.nav_profile) {
+                switchTo(profileFragment);
             }
             return true;
         });
@@ -121,6 +129,9 @@ public class MainActivity extends AppCompatActivity
         } else if (section == searchFragment) {
             toolbarTitle.setText(R.string.title_search);
             toolbarSubtitle.setText(R.string.subtitle_search);
+        } else if (section == profileFragment) {
+            toolbarTitle.setText(R.string.title_profile);
+            toolbarSubtitle.setText(R.string.subtitle_profile);
         } else {
             toolbarTitle.setText(R.string.now_showing);
             toolbarSubtitle.setText(R.string.toolbar_subtitle);
@@ -135,6 +146,8 @@ public class MainActivity extends AppCompatActivity
             activeTag = TAG_TV;
         } else if (activeFragment == searchFragment) {
             activeTag = TAG_SEARCH;
+        } else if (activeFragment == profileFragment) {
+            activeTag = TAG_PROFILE;
         }
         outState.putString(STATE_ACTIVE_TAG, activeTag);
     }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">945398508736</string>
+    <string name="google_api_key" translatable="false">AIzaSyD4sjCitguTa5OZwfaVivMTuBJvHsRAkfU</string>
+    <string name="google_app_id" translatable="false">1:945398508736:android:05f07f60b01aed236c1125</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyD4sjCitguTa5OZwfaVivMTuBJvHsRAkfU</string>
+    <string name="google_storage_bucket" translatable="false">cinenow-9e9cd.firebasestorage.app</string>
+    <string name="project_id" translatable="false">cinenow-9e9cd</string>
+</resources>

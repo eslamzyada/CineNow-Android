@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "945398508736",
+    "project_id": "cinenow-9e9cd",
+    "storage_bucket": "cinenow-9e9cd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:945398508736:android:05f07f60b01aed236c1125",
+        "android_client_info": {
+          "package_name": "cinenow.axism.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4sjCitguTa5OZwfaVivMTuBJvHsRAkfU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

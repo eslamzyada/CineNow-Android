@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -50,6 +51,7 @@ public class TvDetailsFragment extends Fragment {
     private SeasonAdapter seasonAdapter;
     private EpisodeAdapter episodeAdapter;
     private ReviewAdapter reviewAdapter;
+    private WatchlistButtonController watchlistController;
 
     /** Series delivered before the view existed — bound in onViewCreated. */
     private TvSeries pendingSeries;
@@ -83,6 +85,16 @@ public class TvDetailsFragment extends Fragment {
         episodesEmpty = view.findViewById(R.id.tv_details_episodes_empty);
         reviewsEmpty = view.findViewById(R.id.tv_details_reviews_empty);
         episodesProgress = view.findViewById(R.id.tv_details_episodes_progress);
+
+        // Firestore actions: watchlist bookmark + custom review dialog.
+        watchlistController = new WatchlistButtonController(
+                (ImageButton) view.findViewById(R.id.tv_details_bookmark));
+        view.findViewById(R.id.tv_details_write_review).setOnClickListener(v -> {
+            if (currentSeries != null) {
+                ReviewDialog.show(requireContext(),
+                        "tv_" + currentSeries.getId(), currentSeries.getName());
+            }
+        });
 
         // Level 2: horizontal seasons row.
         RecyclerView seasonsRecycler = view.findViewById(R.id.tv_details_seasons);
@@ -154,6 +166,10 @@ public class TvDetailsFragment extends Fragment {
                 .error(R.drawable.poster_placeholder)
                 .centerCrop()
                 .into(backdrop);
+
+        // Point the watchlist bookmark at this show.
+        watchlistController.bind("tv_" + series.getId(),
+                series.getName(), series.getPosterUrl());
 
         // Reset all drill-down sections before refetching them.
         seasonAdapter.clear();

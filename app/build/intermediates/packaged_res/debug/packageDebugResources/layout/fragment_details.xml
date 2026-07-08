@@ -60,6 +60,18 @@
                     android:contentDescription="@string/poster_desc"
                     android:scaleType="centerCrop"
                     android:src="@drawable/poster_placeholder" />
+
+                <!-- Watchlist toggle (filled pink when saved) -->
+                <ImageButton
+                    android:id="@+id/details_bookmark"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_bookmark_button"
+                    android:contentDescription="@string/watchlist_header"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_bookmark_border" />
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
@@ -120,6 +132,20 @@
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="15sp" />
+
+            <!-- Custom user review (saved to Firestore) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/details_write_review"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/action_write_review"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:backgroundTint="@color/pink"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_star"
+                app:iconTint="@color/white" />
 
             <!-- Reviews section (extra feature) -->
             <TextView

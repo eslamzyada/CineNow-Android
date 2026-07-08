@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.example.cinenow",
+  "applicationId": "cinenow.axism.com",
   "variantName": "debug",
   "elements": [
     {

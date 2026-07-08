@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -40,6 +41,7 @@ public class DetailsFragment extends Fragment {
     private TextView overview;
     private TextView reviewsEmpty;
     private ReviewAdapter reviewAdapter;
+    private WatchlistButtonController watchlistController;
 
     /** Movie delivered before the view existed — bound in onViewCreated. */
     private Movie pendingMovie;
@@ -66,6 +68,16 @@ public class DetailsFragment extends Fragment {
         release = view.findViewById(R.id.details_release);
         overview = view.findViewById(R.id.details_overview);
         reviewsEmpty = view.findViewById(R.id.details_reviews_empty);
+
+        // Firestore actions: watchlist bookmark + custom review dialog.
+        watchlistController = new WatchlistButtonController(
+                (ImageButton) view.findViewById(R.id.details_bookmark));
+        view.findViewById(R.id.details_write_review).setOnClickListener(v -> {
+            if (currentMovie != null) {
+                ReviewDialog.show(requireContext(),
+                        "movie_" + currentMovie.getId(), currentMovie.getTitle());
+            }
+        });
 
         RecyclerView reviewsRecycler = view.findViewById(R.id.details_reviews);
         reviewsRecycler.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -124,6 +136,10 @@ public class DetailsFragment extends Fragment {
                 .error(R.drawable.poster_placeholder)
                 .centerCrop()
                 .into(backdrop);
+
+        // Point the watchlist bookmark at this movie.
+        watchlistController.bind("movie_" + movie.getId(),
+                movie.getTitle(), movie.getPosterUrl());
 
         // Reviews: clear the previous movie's reviews so they never flash
         // on screen, then fetch fresh ones for this movie.
